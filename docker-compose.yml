@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    image: php:8.4-cli
+    container_name: dommus-app
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    ports:
+      - "8000:8000"
+    command: bash -c "apt-get update && apt-get install -y libpq-dev && docker-php-ext-install pdo pdo_pgsql && php artisan serve --host=0.0.0.0 --port=8000"
+    depends_on:
+      - db
+    networks:
+      - dommus
+
+  db:
+    image: postgres:16-alpine
+    container_name: dommus-db
+    environment:
+      POSTGRES_DB: dommus
+      POSTGRES_USER: dommus
+      POSTGRES_PASSWORD: dommus123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - dommus
+
+volumes:
+  postgres_data:
+
+networks:
+  dommus:
