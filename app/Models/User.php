@@ -11,6 +11,11 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public function properties()
+{
+    return $this->hasMany(Property::class);
+}
+
     protected $fillable = [
         'name',
         'email',
