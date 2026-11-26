@@ -154,7 +154,8 @@
       "area": 65,
       "images": [
         "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=800&auto=format&fit=crop"
       ],
       "description": "Apartamento bem localizado, próximo a comércio e escolas. Condomínio tranquilo.",
       "features": [
@@ -179,7 +180,9 @@
       "state": "CE",
       "area": 300,
       "images": [
-        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1500076656116-558758c991c1?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&auto=format&fit=crop"
       ],
       "description": "Terreno plano, ideal para construção residencial. Documentação em dia.",
       "features": [
@@ -237,7 +240,9 @@
       "bathrooms": 1,
       "area": 30,
       "images": [
-        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop"
       ],
       "description": "Kitnet compacta e funcional, totalmente mobiliada. Ideal para estudantes ou profissionais.",
       "features": [
@@ -264,7 +269,9 @@
       "bathrooms": 2,
       "area": 110,
       "images": [
-        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop"
       ],
       "description": "Casa em bairro tranquilo, próxima a escolas e posto de saúde.",
       "features": [
@@ -293,7 +300,9 @@
       "state": "CE",
       "area": 400,
       "images": [
-        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop"
       ],
       "description": "Terreno comercial em localização privilegiada, na avenida principal de Icó.",
       "features": [
@@ -320,7 +329,9 @@
       "bathrooms": 1,
       "area": 80,
       "images": [
-        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=800&auto=format&fit=crop"
       ],
       "description": "Casa simples e confortável em bairro residencial.",
       "features": [
@@ -348,7 +359,8 @@
       "area": 140,
       "images": [
         "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=800&auto=format&fit=crop"
       ],
       "description": "Casa da família, bem conservada, perto da Igreja Matriz e do comércio. Quintal grande com pé de manga, cozinha ampla e garagem para um carro. Documentação em dia, escritura no meu nome.",
       "features": [
@@ -476,7 +488,8 @@
       "area": 58,
       "images": [
         "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&auto=format&fit=crop"
       ],
       "description": "Casa pronta para morar, financiamento pela Caixa no Minha Casa Minha Vida. Parcelas a partir de valores menores que um aluguel.",
       "features": [
@@ -571,7 +584,9 @@
       "bathrooms": 1,
       "area": 40,
       "images": [
-        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&auto=format&fit=crop"
       ],
       "description": "Sala térrea no centro comercial, com banheiro e porta de enrolar. Ótima para escritório ou loja.",
       "features": [
@@ -629,7 +644,9 @@
       "bathrooms": 2,
       "area": 300,
       "images": [
-        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&auto=format&fit=crop"
       ],
       "description": "Galpão com pé-direito alto, escritório e estacionamento. Fácil acesso para caminhões.",
       "features": [
@@ -656,7 +673,8 @@
       "area": 60,
       "images": [
         "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=800&auto=format&fit=crop"
       ],
       "description": "Apartamento no primeiro andar, perto da praça e do comércio. Condomínio incluso.",
       "features": [
@@ -683,7 +701,8 @@
       "area": 70,
       "images": [
         "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop"
       ],
       "description": "Casa arejada com quintal, rua tranquila. Aceita animais.",
       "features": [
@@ -709,7 +728,9 @@
       "bathrooms": 1,
       "area": 28,
       "images": [
-        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop"
       ],
       "description": "Kitnet mobiliada, ideal para estudante. Água e internet inclusas.",
       "features": [
@@ -799,7 +820,8 @@
       "area": 75,
       "images": [
         "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop"
       ],
       "description": "Casa simples e bem cuidada, perto da escola e do posto de saúde.",
       "features": [
@@ -823,7 +845,9 @@
       "bathrooms": 2,
       "area": 120,
       "images": [
-        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&auto=format&fit=crop"
       ],
       "description": "Loja ampla com vitrine na avenida mais movimentada da cidade.",
       "features": [
@@ -847,7 +871,9 @@
       "state": "CE",
       "area": 300,
       "images": [
-        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1500076656116-558758c991c1?w=800&auto=format&fit=crop"
       ],
       "description": "Terreno plano, murado na frente, com água e energia na rua. Escritura em dia, direto com o dono.",
       "features": [
@@ -871,7 +897,9 @@
       "state": "CE",
       "area": 300,
       "images": [
-        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1500076656116-558758c991c1?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&auto=format&fit=crop"
       ],
       "description": "Terreno em loteamento aprovado, pronto para construir. Aceita proposta.",
       "features": [

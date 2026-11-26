@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Lead;
 use App\Models\Property;
+use App\Models\PropertyImage;
 use App\Models\StaffMember;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -93,7 +94,7 @@ class AdminTest extends TestCase
     public function approve_and_reject_record_the_moderator(): void
     {
         $admin = User::factory()->admin()->create();
-        $property = Property::factory()->pending()->create();
+        $property = Property::factory()->pending()->has(PropertyImage::factory()->count(3), 'images')->create();
 
         $this->actingAsJwt($admin)
             ->postJson("/api/admin/properties/{$property->id}/reject", ['reason' => 'curto'])
@@ -108,6 +109,20 @@ class AdminTest extends TestCase
 
         $this->assertSame($admin->id, $property->fresh()->moderated_by);
         $this->assertNotNull($property->fresh()->moderated_at);
+    }
+
+    #[Test]
+    public function property_below_the_photo_minimum_cannot_be_approved(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $property = Property::factory()->pending()->has(PropertyImage::factory()->count(2), 'images')->create();
+
+        $this->actingAsJwt($admin)
+            ->postJson("/api/admin/properties/{$property->id}/approve")
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'O anúncio precisa de pelo menos 3 fotos para ser aprovado. Reprove pedindo mais fotos.');
+
+        $this->assertSame('pending', $property->fresh()->moderation_status);
     }
 
     #[Test]

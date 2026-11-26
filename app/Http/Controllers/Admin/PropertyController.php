@@ -57,10 +57,16 @@ class PropertyController extends Controller
     /**
      * Aprovar anúncio
      *
-     * Coloca no ar e limpa o motivo de reprovação.
+     * Coloca no ar e limpa o motivo de reprovação. Recusa (`422`) anúncio com menos fotos que o mínimo (3).
      */
     public function approve(Request $request, Property $property): PropertyResource
     {
+        $min = config('dommus.min_images_per_property');
+
+        if ($property->images()->count() < $min) {
+            throw ValidationException::withMessages(['images' => ["O anúncio precisa de pelo menos {$min} fotos para ser aprovado. Reprove pedindo mais fotos."]]);
+        }
+
         $property->moderation_status = 'approved';
         $property->moderation_reason = null;
         $property->moderated_at = now();

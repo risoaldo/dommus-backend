@@ -1,0 +1,66 @@
+# Produção na VPS: docker compose -f docker-compose.prod.yml up -d --build
+# Diferenças do docker-compose.yml (desenvolvimento): Caddy no lugar do nginx (HTTPS automático com
+# Let's Encrypt), MySQL sem porta aberta para fora, sem phpMyAdmin e com reinício automático.
+# Lê o .env da pasta: API_DOMAIN, DB_DATABASE, DB_USERNAME, DB_PASSWORD e DB_ROOT_PASSWORD.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: dommus-backend-app
+    restart: unless-stopped
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  scheduler:
+    image: dommus-backend-app
+    command: php artisan schedule:work
+    restart: unless-stopped
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - app
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?Defina API_DOMAIN no .env}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:?Defina DB_DATABASE no .env}
+      MYSQL_USER: ${DB_USERNAME:?Defina DB_USERNAME no .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Defina DB_ROOT_PASSWORD no .env}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql-data:
+  caddy-data:
+  caddy-config:

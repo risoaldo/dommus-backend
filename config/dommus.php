@@ -9,6 +9,9 @@ return [
 
     'max_images_per_property' => 10,
 
+    // Precisa bater com o MIN_PHOTOS do front (src/lib/propertyOptions.ts)
+    'min_images_per_property' => 3,
+
     // Documentação em /docs/api: sempre liberada em APP_ENV=local; nos outros ambientes só com esta flag
     'api_docs_enabled' => (bool) env('API_DOCS_ENABLED', false),
 

@@ -71,6 +71,7 @@ class PropertyImageController extends Controller
      * Excluir foto
      *
      * Só o dono. Se era a capa, a próxima pela ordem vira capa. Não mexe na moderação.
+     * Recusa (`422`) quando o anúncio ficaria com menos fotos que o mínimo (3): o dono adiciona outra antes.
      */
     public function destroy(Property $property, int $image): JsonResponse
     {
@@ -81,6 +82,12 @@ class PropertyImageController extends Controller
 
         if ($photo === null) {
             throw new NotFoundHttpException('Foto não encontrada.');
+        }
+
+        $min = config('dommus.min_images_per_property');
+
+        if ($property->images()->count() - 1 < $min) {
+            throw ValidationException::withMessages(['image' => ["O anúncio precisa de pelo menos {$min} fotos. Adicione uma nova antes de excluir esta."]]);
         }
 
         DB::transaction(function () use ($property, $photo) {

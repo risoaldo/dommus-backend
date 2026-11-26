@@ -241,6 +241,7 @@ class PropertyManagementTest extends TestCase
         $property = Property::factory()->create();
         $cover = PropertyImage::factory()->for($property)->create(['path' => 'properties/1/a.jpg', 'is_primary' => true, 'order' => 0]);
         $next = PropertyImage::factory()->for($property)->create(['order' => 1]);
+        PropertyImage::factory()->for($property)->count(2)->create(['order' => 2]);
         Storage::disk('public')->put('properties/1/a.jpg', 'x');
 
         $this->actingAsJwt($property->user)
@@ -250,6 +251,22 @@ class PropertyManagementTest extends TestCase
 
         $this->assertTrue($next->fresh()->is_primary);
         Storage::disk('public')->assertMissing('properties/1/a.jpg');
+    }
+
+    #[Test]
+    public function deleting_a_photo_below_the_minimum_is_refused(): void
+    {
+        $property = Property::factory()->create();
+        $photos = PropertyImage::factory()->for($property)->count(3)->create(['path' => 'properties/1/a.jpg']);
+        Storage::disk('public')->put('properties/1/a.jpg', 'x');
+
+        $this->actingAsJwt($property->user)
+            ->deleteJson("/api/properties/{$property->id}/images/{$photos->first()->id}")
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'O anúncio precisa de pelo menos 3 fotos. Adicione uma nova antes de excluir esta.');
+
+        $this->assertSame(3, $property->images()->count());
+        Storage::disk('public')->assertExists('properties/1/a.jpg');
     }
 
     #[Test]

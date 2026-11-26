@@ -1,0 +1,24 @@
+# API em produção. O Caddy tira e renova o certificado HTTPS sozinho para o domínio do API_DOMAIN
+# (o DNS do domínio precisa apontar para a VPS e as portas 80 e 443 precisam estar abertas).
+{$API_DOMAIN} {
+	root * /var/www/html/public
+	encode gzip
+
+	# Fotos (2 MB cada, até 10 por envio) cabem com folga
+	request_body {
+		max_size 25MB
+	}
+
+	# Arquivos ocultos (.env, .git...) e scripts dentro dos uploads nunca são servidos
+	@blocked {
+		path */.*
+		not path /.well-known/*
+	}
+	respond @blocked 404
+
+	@php_in_storage path /storage/*.php /storage/*.phtml
+	respond @php_in_storage 403
+
+	php_fastcgi app:9000
+	file_server
+}
