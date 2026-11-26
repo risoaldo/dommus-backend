@@ -14,8 +14,9 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Intervention\Image\ImageManager;
-use Dedoc\Scramble\SecurityDocumentation\MiddlewareAuthSecurityStrategy;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
+use Dedoc\Scramble\Scramble;
+use Dedoc\Scramble\Support\Generator\OpenApi;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -50,15 +51,9 @@ class AppServiceProvider extends ServiceProvider
 
         $this->configureRateLimiting();
 
-         config([
-        'scramble.security_strategy' => [
-            MiddlewareAuthSecurityStrategy::class,
-            [
-                'middleware' => ['auth', 'auth:*'],
-                'scheme' => SecurityScheme::http('bearer', 'JWT'),
-            ],
-        ],
-    ]);
+        Scramble::configure()->withDocumentTransformers(function (OpenApi $openApi) {
+            $openApi->secure(SecurityScheme::http('bearer', 'JWT'));
+        });
     }
 
     /**
