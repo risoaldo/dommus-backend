@@ -46,6 +46,8 @@ services:
   mysql:
     image: mysql:8.4
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:3306:3306"
     environment:
       MYSQL_DATABASE: ${DB_DATABASE:?Defina DB_DATABASE no .env}
       MYSQL_USER: ${DB_USERNAME:?Defina DB_USERNAME no .env}
@@ -56,8 +58,8 @@ services:
       - mysql-data:/var/lib/mysql
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\""]
-      interval: 5s
-      timeout: 5s
+      interval: 6s
+      timeout: 6s
       retries: 20
 
 volumes:
