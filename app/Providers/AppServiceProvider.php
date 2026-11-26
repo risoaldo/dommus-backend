@@ -47,6 +47,16 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->configureRateLimiting();
+
+         config([
+        'scramble.security_strategy' => [
+            MiddlewareAuthSecurityStrategy::class,
+            [
+                'middleware' => ['auth', 'auth:*'],
+                'scheme' => SecurityScheme::http('bearer', 'JWT'),
+            ],
+        ],
+    ]);
     }
 
     /**
