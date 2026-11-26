@@ -1,0 +1,988 @@
+{
+  "advertisers": [
+    {
+      "id": "1",
+      "name": "João Silva Imóveis",
+      "type": "corretor",
+      "bio": "Corretor de imóveis há 10 anos em Icó e região. Especialista em financiamento pelo Minha Casa Minha Vida.",
+      "phone": "88921465929",
+      "email": "joao@dommus.com",
+      "creci": "12345-CE",
+      "createdAt": "2020-01-01"
+    },
+    {
+      "id": "2",
+      "name": "Imobiliária Lar Feliz",
+      "type": "imobiliaria",
+      "bio": "Imobiliária tradicional de Icó desde 1995. Oferecemos os melhores imóveis da região com atendimento personalizado.",
+      "phone": "88912345678",
+      "email": "contato@larfeliz.com",
+      "creci": "54321-CE",
+      "createdAt": "2018-05-15"
+    },
+    {
+      "id": "3",
+      "name": "Hospedagens do Sertão",
+      "type": "pousada",
+      "bio": "Oferecemos as melhores opções de hospedagem em Icó. Pousadas, hotéis e chácaras para todos os gostos.",
+      "phone": "88987654321",
+      "email": "hospedagem@sertao.com",
+      "createdAt": "2019-03-20"
+    },
+    {
+      "id": "4",
+      "name": "Construtora Sertão Lar",
+      "type": "construtora",
+      "bio": "Construímos casas do Minha Casa Minha Vida em Icó. Do terreno à chave, com acompanhamento do financiamento na Caixa.",
+      "phone": "88934567812",
+      "email": "vendas@sertaolar.com",
+      "createdAt": "2021-08-10"
+    },
+    {
+      "id": "5",
+      "name": "Maria do Carmo",
+      "type": "particular",
+      "bio": "Tenho uma casa no São Sebastião para alugar.",
+      "phone": "88998877665",
+      "email": "maria@dommus.com",
+      "createdAt": "2024-02-20"
+    },
+    {
+      "id": "6",
+      "name": "Construtora Vale do Salgado",
+      "type": "construtora",
+      "bio": "Loteamentos e casas do Minha Casa Minha Vida em Icó e Iguatu. Ajudamos em toda a documentação do financiamento.",
+      "phone": "88999110022",
+      "email": "contato@valedosalgado.com",
+      "createdAt": "2022-03-15"
+    },
+    {
+      "id": "7",
+      "name": "Construtora Nova Icó",
+      "type": "construtora",
+      "bio": "Casas novas com entrega rápida, padrão econômico e acabamento de qualidade.",
+      "phone": "88999220033",
+      "email": "vendas@novaico.com",
+      "createdAt": "2023-01-10"
+    },
+    {
+      "id": "8",
+      "name": "Ribeiro Construções",
+      "type": "construtora",
+      "bio": "Empresa familiar com mais de 15 anos construindo em Icó. Casas e salas comerciais.",
+      "phone": "88999330044",
+      "email": "ribeiro@ribeiroconstrucoes.com",
+      "createdAt": "2019-07-22"
+    },
+    {
+      "id": "9",
+      "name": "Ana Paula Corretora",
+      "type": "corretor",
+      "bio": "Corretora em Icó, especialista em aluguel e primeiro imóvel. Atendo também pelo WhatsApp.",
+      "phone": "88999440055",
+      "email": "anapaula@dommus.com",
+      "creci": "23456-F",
+      "createdAt": "2021-05-03"
+    },
+    {
+      "id": "10",
+      "name": "Imobiliária Centro Sul",
+      "type": "imobiliaria",
+      "bio": "Venda e administração de aluguéis no Centro e bairros próximos.",
+      "phone": "88999550066",
+      "email": "atendimento@centrosul.com",
+      "creci": "4321-J",
+      "createdAt": "2017-09-30"
+    },
+    {
+      "id": "11",
+      "name": "José Almeida",
+      "type": "particular",
+      "bio": "Vendo o terreno da família no Gerência.",
+      "phone": "88999660077",
+      "email": "jose@dommus.com",
+      "createdAt": "2026-10-01"
+    }
+  ],
+  "properties": [
+    {
+      "id": "1",
+      "title": "Casa Moderna no Centro",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 160000,
+      "address": "Rua Principal, 123",
+      "neighborhood": "Centro",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 120,
+      "images": [
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop"
+      ],
+      "description": "Linda casa moderna no coração de Icó, com acabamento de primeira qualidade, próxima a comércios e escolas.",
+      "features": [
+        "Garagem para 2 carros",
+        "Quintal amplo",
+        "Portão eletrônico",
+        "Área de serviço",
+        "Cozinha planejada"
+      ],
+      "advertiserId": "1",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "2",
+        "downPayment": 16000
+      },
+      "createdAt": "2024-01-15"
+    },
+    {
+      "id": "2",
+      "title": "Apartamento 2 Quartos - São José",
+      "type": "apartamento",
+      "transactionType": "aluguel",
+      "price": 400,
+      "address": "Avenida Brasil, 456, Apto 302",
+      "neighborhood": "São José",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 65,
+      "images": [
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&auto=format&fit=crop"
+      ],
+      "description": "Apartamento bem localizado, próximo a comércio e escolas. Condomínio tranquilo.",
+      "features": [
+        "Varanda",
+        "Armários embutidos",
+        "Box de vidro",
+        "Interfone"
+      ],
+      "advertiserId": "2",
+      "acceptsMCMV": false,
+      "createdAt": "2024-01-20"
+    },
+    {
+      "id": "3",
+      "title": "Terreno 300m² - Malhada da Areia",
+      "type": "terreno",
+      "transactionType": "venda",
+      "price": 50000,
+      "address": "Rua das Flores, s/n",
+      "neighborhood": "Malhada da Areia",
+      "city": "Icó",
+      "state": "CE",
+      "area": 300,
+      "images": [
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop"
+      ],
+      "description": "Terreno plano, ideal para construção residencial. Documentação em dia.",
+      "features": [
+        "Documentação regular",
+        "Cercado",
+        "Esquina",
+        "Acesso pavimentado"
+      ],
+      "advertiserId": "1",
+      "acceptsMCMV": false,
+      "createdAt": "2024-02-01"
+    },
+    {
+      "id": "4",
+      "title": "Casa de Luxo com Piscina",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 320000,
+      "address": "Rua das Palmeiras, 789",
+      "neighborhood": "Centro",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "area": 180,
+      "images": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa ampla e luxuosa com área de lazer completa. Alto padrão de acabamento.",
+      "features": [
+        "Piscina",
+        "Churrasqueira",
+        "Garagem para 3 carros",
+        "Área gourmet",
+        "Closet",
+        "Jardim"
+      ],
+      "advertiserId": "2",
+      "acceptsMCMV": false,
+      "createdAt": "2024-02-10"
+    },
+    {
+      "id": "5",
+      "title": "Kitnet Mobiliada - Centro",
+      "type": "apartamento",
+      "transactionType": "aluguel",
+      "price": 300,
+      "address": "Rua do Comércio, 234",
+      "neighborhood": "Centro",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "area": 30,
+      "images": [
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&auto=format&fit=crop"
+      ],
+      "description": "Kitnet compacta e funcional, totalmente mobiliada. Ideal para estudantes ou profissionais.",
+      "features": [
+        "Mobiliada",
+        "Wi-Fi incluso",
+        "Água inclusa",
+        "Próximo ao centro"
+      ],
+      "advertiserId": "1",
+      "acceptsMCMV": false,
+      "createdAt": "2024-02-15"
+    },
+    {
+      "id": "6",
+      "title": "Casa 3 Quartos - Lima Campos",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 145000,
+      "address": "Rua São Francisco, 567",
+      "neighborhood": "Lima Campos",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 110,
+      "images": [
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa em bairro tranquilo, próxima a escolas e posto de saúde.",
+      "features": [
+        "Garagem",
+        "Área de serviço",
+        "Quintal",
+        "Sala ampla"
+      ],
+      "advertiserId": "4",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "1",
+        "downPayment": 14500
+      },
+      "createdAt": "2024-02-20"
+    },
+    {
+      "id": "7",
+      "title": "Terreno Comercial - Av. Principal",
+      "type": "comercial",
+      "transactionType": "venda",
+      "price": 180000,
+      "address": "Avenida Principal, 1000",
+      "neighborhood": "Centro",
+      "city": "Icó",
+      "state": "CE",
+      "area": 400,
+      "images": [
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop"
+      ],
+      "description": "Terreno comercial em localização privilegiada, na avenida principal de Icó.",
+      "features": [
+        "Esquina",
+        "Alto fluxo",
+        "Documentado",
+        "Acesso duplo"
+      ],
+      "advertiserId": "1",
+      "acceptsMCMV": false,
+      "createdAt": "2024-02-25"
+    },
+    {
+      "id": "8",
+      "title": "Casa 2 Quartos - São Sebastião",
+      "type": "casa",
+      "transactionType": "aluguel",
+      "price": 350,
+      "address": "Rua das Acácias, 89",
+      "neighborhood": "São Sebastião",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 80,
+      "images": [
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa simples e confortável em bairro residencial.",
+      "features": [
+        "Garagem",
+        "Quintal pequeno",
+        "Portão",
+        "Varanda"
+      ],
+      "advertiserId": "5",
+      "acceptsMCMV": false,
+      "createdAt": "2024-03-01"
+    },
+    {
+      "id": "9",
+      "title": "Casa 3 Quartos com Quintal - Centro",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 160000,
+      "address": "Rua Padre Cícero, 210",
+      "neighborhood": "Centro",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 140,
+      "images": [
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa da família, bem conservada, perto da Igreja Matriz e do comércio. Quintal grande com pé de manga, cozinha ampla e garagem para um carro. Documentação em dia, escritura no meu nome.",
+      "features": [
+        "Garagem",
+        "Quintal",
+        "Cozinha ampla",
+        "Área de serviço"
+      ],
+      "advertiserId": "5",
+      "acceptsMCMV": false,
+      "createdAt": "2024-04-10"
+    },
+    {
+      "id": "10",
+      "title": "Casa 2 Quartos MCMV - Residencial Vale do Salgado",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 135000,
+      "address": "Rua Projetada A, 12",
+      "neighborhood": "Cidade Nova",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 62,
+      "images": [
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa nova em residencial com ruas calçadas e iluminação. Aceita Minha Casa Minha Vida, com subsídio para quem se enquadra. Documentação por nossa conta, você só traz os documentos pessoais.",
+      "features": [
+        "Garagem",
+        "Quintal",
+        "Área de serviço",
+        "Muro e portão"
+      ],
+      "advertiserId": "6",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "1",
+        "downPayment": 7000
+      },
+      "createdAt": "2026-10-28"
+    },
+    {
+      "id": "11",
+      "title": "Casa 2 Quartos com Suíte - Residencial Vale do Salgado",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 149000,
+      "address": "Rua Projetada A, 30",
+      "neighborhood": "Cidade Nova",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "area": 68,
+      "images": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop"
+      ],
+      "description": "Modelo com suíte, sala e cozinha integradas e quintal nos fundos. Pelo Minha Casa Minha Vida, com entrada facilitada e uso do FGTS.",
+      "features": [
+        "Suíte",
+        "Garagem",
+        "Quintal",
+        "Cozinha americana"
+      ],
+      "advertiserId": "6",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "2",
+        "downPayment": 9000
+      },
+      "createdAt": "2026-11-05"
+    },
+    {
+      "id": "12",
+      "title": "Casa 3 Quartos MCMV - Residencial Vale do Salgado",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 172000,
+      "address": "Rua Projetada B, 8",
+      "neighborhood": "Cidade Nova",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 78,
+      "images": [
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop"
+      ],
+      "description": "Três quartos, sendo uma suíte, terreno de 160 m². Ideal para família que está saindo do aluguel.",
+      "features": [
+        "Suíte",
+        "Garagem para 2 carros",
+        "Quintal"
+      ],
+      "advertiserId": "6",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "2",
+        "downPayment": 12000
+      },
+      "createdAt": "2026-09-14"
+    },
+    {
+      "id": "13",
+      "title": "Casa 2 Quartos - Loteamento Nova Icó",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 128000,
+      "address": "Rua das Palmeiras, 45",
+      "neighborhood": "Nova Icó",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 58,
+      "images": [
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa pronta para morar, financiamento pela Caixa no Minha Casa Minha Vida. Parcelas a partir de valores menores que um aluguel.",
+      "features": [
+        "Garagem",
+        "Área de serviço"
+      ],
+      "advertiserId": "7",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "1",
+        "downPayment": 6000
+      },
+      "createdAt": "2026-10-15"
+    },
+    {
+      "id": "14",
+      "title": "Casa Geminada 2 Quartos - Nova Icó",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 119000,
+      "address": "Rua das Palmeiras, 61",
+      "neighborhood": "Nova Icó",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 52,
+      "images": [
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa geminada com bom acabamento, piso em porcelanato e laje. Aceita MCMV.",
+      "features": [
+        "Laje",
+        "Porcelanato",
+        "Área de serviço"
+      ],
+      "advertiserId": "7",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "1",
+        "downPayment": 5000
+      },
+      "createdAt": "2026-08-20"
+    },
+    {
+      "id": "15",
+      "title": "Casa 3 Quartos com Varanda - Nova Icó",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 165000,
+      "address": "Avenida Central, 300",
+      "neighborhood": "Nova Icó",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 85,
+      "images": [
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa ampla com varanda na frente, três quartos e quintal. Pode ser financiada pelo Minha Casa Minha Vida.",
+      "features": [
+        "Varanda",
+        "Garagem",
+        "Quintal",
+        "Suíte"
+      ],
+      "advertiserId": "7",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "2",
+        "downPayment": 10000
+      },
+      "createdAt": "2026-11-08"
+    },
+    {
+      "id": "16",
+      "title": "Sala Comercial 40m² - Centro",
+      "type": "comercial",
+      "transactionType": "aluguel",
+      "price": 1200,
+      "address": "Rua Coronel Pedro Alves, 150",
+      "neighborhood": "Centro",
+      "city": "Icó",
+      "state": "CE",
+      "bathrooms": 1,
+      "area": 40,
+      "images": [
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop"
+      ],
+      "description": "Sala térrea no centro comercial, com banheiro e porta de enrolar. Ótima para escritório ou loja.",
+      "features": [
+        "Banheiro",
+        "Porta de enrolar",
+        "Ponto de esquina"
+      ],
+      "advertiserId": "8",
+      "acceptsMCMV": false,
+      "createdAt": "2026-07-02"
+    },
+    {
+      "id": "17",
+      "title": "Casa Nova 3 Quartos - São José",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 210000,
+      "address": "Rua Santo Antônio, 88",
+      "neighborhood": "São José",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 120,
+      "images": [
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop"
+      ],
+      "description": "Construção recente, acabamento de primeira, cozinha planejada. Aceita financiamento bancário.",
+      "features": [
+        "Cozinha planejada",
+        "Suíte",
+        "Garagem",
+        "Quintal"
+      ],
+      "advertiserId": "8",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "3",
+        "downPayment": 30000
+      },
+      "createdAt": "2026-06-18"
+    },
+    {
+      "id": "18",
+      "title": "Galpão 300m² - Saída para Iguatu",
+      "type": "comercial",
+      "transactionType": "venda",
+      "price": 380000,
+      "address": "Rodovia CE-282, km 2",
+      "neighborhood": "Distrito Industrial",
+      "city": "Icó",
+      "state": "CE",
+      "bathrooms": 2,
+      "area": 300,
+      "images": [
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop"
+      ],
+      "description": "Galpão com pé-direito alto, escritório e estacionamento. Fácil acesso para caminhões.",
+      "features": [
+        "Estacionamento",
+        "Escritório",
+        "Portão largo"
+      ],
+      "advertiserId": "8",
+      "acceptsMCMV": false,
+      "createdAt": "2025-12-05"
+    },
+    {
+      "id": "19",
+      "title": "Apartamento 2 Quartos - Centro",
+      "type": "apartamento",
+      "transactionType": "aluguel",
+      "price": 800,
+      "address": "Rua Padre Cícero, 75, apto 2",
+      "neighborhood": "Centro",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 60,
+      "images": [
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop"
+      ],
+      "description": "Apartamento no primeiro andar, perto da praça e do comércio. Condomínio incluso.",
+      "features": [
+        "Condomínio incluso",
+        "Varanda",
+        "Vaga de garagem"
+      ],
+      "advertiserId": "9",
+      "acceptsMCMV": false,
+      "createdAt": "2026-10-30"
+    },
+    {
+      "id": "20",
+      "title": "Casa 2 Quartos para Alugar - Cidade Nova",
+      "type": "casa",
+      "transactionType": "aluguel",
+      "price": 650,
+      "address": "Rua Projetada C, 19",
+      "neighborhood": "Cidade Nova",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 70,
+      "images": [
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa arejada com quintal, rua tranquila. Aceita animais.",
+      "features": [
+        "Quintal",
+        "Garagem",
+        "Aceita animais"
+      ],
+      "advertiserId": "9",
+      "acceptsMCMV": false,
+      "createdAt": "2026-11-02"
+    },
+    {
+      "id": "21",
+      "title": "Kitnet perto do IFCE",
+      "type": "apartamento",
+      "transactionType": "aluguel",
+      "price": 450,
+      "address": "Rua do Estudante, 10",
+      "neighborhood": "São José",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "area": 28,
+      "images": [
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&auto=format&fit=crop"
+      ],
+      "description": "Kitnet mobiliada, ideal para estudante. Água e internet inclusas.",
+      "features": [
+        "Mobiliada",
+        "Internet inclusa",
+        "Água inclusa"
+      ],
+      "advertiserId": "9",
+      "acceptsMCMV": false,
+      "createdAt": "2026-09-25"
+    },
+    {
+      "id": "22",
+      "title": "Casa 3 Quartos - Centro",
+      "type": "casa",
+      "transactionType": "venda",
+      "price": 230000,
+      "address": "Rua Coronel Pedro Alves, 410",
+      "neighborhood": "Centro",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 150,
+      "images": [
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa tradicional bem localizada, a duas quadras da Igreja Matriz. Reformada em 2025.",
+      "features": [
+        "Garagem",
+        "Quintal",
+        "Despensa",
+        "Reformada"
+      ],
+      "advertiserId": "10",
+      "acceptsMCMV": false,
+      "createdAt": "2026-05-10"
+    },
+    {
+      "id": "23",
+      "title": "Apartamento 3 Quartos - São José",
+      "type": "apartamento",
+      "transactionType": "venda",
+      "price": 185000,
+      "address": "Rua Santo Antônio, 200, apto 101",
+      "neighborhood": "São José",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "area": 90,
+      "images": [
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&auto=format&fit=crop"
+      ],
+      "description": "Apartamento térreo com área privativa, em prédio pequeno de 4 unidades.",
+      "features": [
+        "Área privativa",
+        "Vaga de garagem",
+        "Suíte"
+      ],
+      "advertiserId": "10",
+      "acceptsMCMV": true,
+      "mcmvInfo": {
+        "track": "3",
+        "downPayment": 25000
+      },
+      "createdAt": "2026-10-05"
+    },
+    {
+      "id": "24",
+      "title": "Casa 2 Quartos para Alugar - São Sebastião",
+      "type": "casa",
+      "transactionType": "aluguel",
+      "price": 550,
+      "address": "Rua das Acácias, 120",
+      "neighborhood": "São Sebastião",
+      "city": "Icó",
+      "state": "CE",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "area": 75,
+      "images": [
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&auto=format&fit=crop"
+      ],
+      "description": "Casa simples e bem cuidada, perto da escola e do posto de saúde.",
+      "features": [
+        "Garagem",
+        "Quintal"
+      ],
+      "advertiserId": "10",
+      "acceptsMCMV": false,
+      "createdAt": "2026-08-12"
+    },
+    {
+      "id": "25",
+      "title": "Ponto Comercial - Avenida Principal",
+      "type": "comercial",
+      "transactionType": "aluguel",
+      "price": 2500,
+      "address": "Avenida Ilídio Sampaio, 500",
+      "neighborhood": "Centro",
+      "city": "Icó",
+      "state": "CE",
+      "bathrooms": 2,
+      "area": 120,
+      "images": [
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop"
+      ],
+      "description": "Loja ampla com vitrine na avenida mais movimentada da cidade.",
+      "features": [
+        "Vitrine",
+        "Dois banheiros",
+        "Depósito"
+      ],
+      "advertiserId": "10",
+      "acceptsMCMV": false,
+      "createdAt": "2026-04-22"
+    },
+    {
+      "id": "26",
+      "title": "Terreno 10x30 - Gerência",
+      "type": "terreno",
+      "transactionType": "venda",
+      "price": 45000,
+      "address": "Rua São Vicente, s/n",
+      "neighborhood": "Gerência",
+      "city": "Icó",
+      "state": "CE",
+      "area": 300,
+      "images": [
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop"
+      ],
+      "description": "Terreno plano, murado na frente, com água e energia na rua. Escritura em dia, direto com o dono.",
+      "features": [
+        "Murado",
+        "Água e energia na rua",
+        "Escritura"
+      ],
+      "advertiserId": "11",
+      "acceptsMCMV": false,
+      "createdAt": "2026-10-20"
+    },
+    {
+      "id": "27",
+      "title": "Terreno 12x25 - Cidade Nova",
+      "type": "terreno",
+      "transactionType": "venda",
+      "price": 38000,
+      "address": "Rua Projetada D, s/n",
+      "neighborhood": "Cidade Nova",
+      "city": "Icó",
+      "state": "CE",
+      "area": 300,
+      "images": [
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop"
+      ],
+      "description": "Terreno em loteamento aprovado, pronto para construir. Aceita proposta.",
+      "features": [
+        "Loteamento aprovado",
+        "Plano"
+      ],
+      "advertiserId": "6",
+      "acceptsMCMV": false,
+      "createdAt": "2026-09-01"
+    }
+  ],
+  "leads": [
+    {
+      "id": 1,
+      "property_id": 1,
+      "advertiser_id": 1,
+      "source": "property_page",
+      "name": "Maria Aparecida Souza",
+      "phone": "88996541230",
+      "is_mcmv": true,
+      "monthly_income": 2600,
+      "income_type": "formal",
+      "has_fgts": "yes",
+      "owns_property": "no",
+      "down_payment": 10000,
+      "timeframe": "now",
+      "message": null,
+      "simulated_track": "1",
+      "simulated_installment": 853,
+      "status": "new",
+      "notes": null,
+      "created_at": "2026-11-07T14:20:00",
+      "consent_text": "Autorizo o envio dos meus dados ao anunciante deste imóvel (lead de exemplo).",
+      "consent_version": "2026-11-09",
+      "consented_at": "2026-11-07T14:20:00",
+      "updated_at": "2026-11-07T14:20:00"
+    },
+    {
+      "id": 2,
+      "property_id": 1,
+      "advertiser_id": 1,
+      "source": "property_page",
+      "name": "Francisco das Chagas Lima",
+      "phone": "88988127744",
+      "is_mcmv": true,
+      "monthly_income": 4100,
+      "income_type": "mixed",
+      "has_fgts": "unsure",
+      "owns_property": "no",
+      "down_payment": null,
+      "timeframe": "6_months",
+      "message": "Trabalho de carteira assinada e minha esposa é autônoma.",
+      "simulated_track": "2",
+      "simulated_installment": 1003,
+      "status": "contacted",
+      "notes": "Vai juntar a entrada até março. Ligar de novo em fevereiro.",
+      "created_at": "2026-11-03T09:05:00",
+      "consent_text": "Autorizo o envio dos meus dados ao anunciante deste imóvel (lead de exemplo).",
+      "consent_version": "2026-11-09",
+      "consented_at": "2026-11-03T09:05:00",
+      "updated_at": "2026-11-03T09:05:00"
+    },
+    {
+      "id": 3,
+      "property_id": 3,
+      "advertiser_id": 1,
+      "source": "property_page",
+      "name": "Antônia Ferreira",
+      "phone": "88999213456",
+      "is_mcmv": false,
+      "monthly_income": null,
+      "income_type": null,
+      "has_fgts": null,
+      "owns_property": null,
+      "down_payment": null,
+      "timeframe": "researching",
+      "message": null,
+      "simulated_track": null,
+      "simulated_installment": null,
+      "status": "new",
+      "notes": null,
+      "created_at": "2026-11-08T18:40:00",
+      "consent_text": "Autorizo o envio dos meus dados ao anunciante deste imóvel (lead de exemplo).",
+      "consent_version": "2026-11-09",
+      "consented_at": "2026-11-08T18:40:00",
+      "updated_at": "2026-11-08T18:40:00"
+    },
+    {
+      "id": 4,
+      "property_id": 6,
+      "advertiser_id": 4,
+      "source": "property_page",
+      "name": "José Wellington Alves",
+      "phone": "88981234567",
+      "is_mcmv": true,
+      "monthly_income": 1900,
+      "income_type": "informal",
+      "has_fgts": "no",
+      "owns_property": "no",
+      "down_payment": 5000,
+      "timeframe": "1_year",
+      "message": null,
+      "simulated_track": "1",
+      "simulated_installment": 690,
+      "status": "new",
+      "notes": null,
+      "created_at": "2026-11-05T11:15:00",
+      "consent_text": "Autorizo o envio dos meus dados ao anunciante deste imóvel (lead de exemplo).",
+      "consent_version": "2026-11-09",
+      "consented_at": "2026-11-05T11:15:00",
+      "updated_at": "2026-11-05T11:15:00"
+    }
+  ]
+}

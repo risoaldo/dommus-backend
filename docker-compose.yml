@@ -1,36 +1,68 @@
-version: '3.8'
-
 services:
   app:
-    image: php:8.4-cli
-    container_name: dommus-app
-    working_dir: /var/www
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: dommus-backend-app
     volumes:
-      - ./:/var/www
-    ports:
-      - "8000:8000"
-    command: bash -c "apt-get update && apt-get install -y libpq-dev && docker-php-ext-install pdo pdo_pgsql && php artisan serve --host=0.0.0.0 --port=8000"
+      - .:/var/www/html
     depends_on:
-      - db
-    networks:
-      - dommus
+      mysql:
+        condition: service_healthy
 
-  db:
-    image: postgres:16-alpine
-    container_name: dommus-db
-    environment:
-      POSTGRES_DB: dommus
-      POSTGRES_USER: dommus
-      POSTGRES_PASSWORD: dommus123
+  nginx:
+    image: nginx:1.29-alpine
     ports:
-      - "5432:5432"
+      - "${APP_PORT:-8000}:80"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - dommus
+      - .:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+
+  scheduler:
+    image: dommus-backend-app
+    command: php artisan schedule:work
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - app
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-dommus}
+      MYSQL_USER: ${DB_USERNAME:-dommus}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "${DB_FORWARD_PORT:-3307}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Só para desenvolvimento: painel do banco em http://localhost:8081 (mesma ferramenta do hPanel da Hostinger)
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "${PMA_PORT:-8081}:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
 
 volumes:
-  postgres_data:
-
-networks:
-  dommus:
+  mysql-data:

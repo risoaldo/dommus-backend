@@ -2,86 +2,54 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\PublicProfileResource;
 use App\Models\User;
-use App\Models\Property;
-use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use Dedoc\Scramble\Attributes\Group;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * Perfis públicos (seção 8.6).
+ */
+#[Group('Perfis', 'Perfis públicos dos anunciantes, sem telefone e sem e-mail.', weight: 6)]
 class ProfileController extends Controller
 {
-    // Gera o username a partir do nome
-    private function generateUsername(string $name): string
+    /**
+     * Listar perfis
+     *
+     * Todos os anunciantes. `properties_count` conta só os imóveis públicos.
+     *
+     * @unauthenticated
+     */
+    public function index(): AnonymousResourceCollection
     {
-        // Remove acentos
-        $username = iconv('UTF-8', 'ASCII//TRANSLIT', $name);
-        // Remove caracteres especiais e espaços
-        $username = preg_replace('/[^a-zA-Z0-9]/', '', $username);
-        // Converte para camelCase
-        $username = Str::camel($username);
-        // Primeira letra minúscula
-        return lcfirst($username);
-    }
-
-    // Buscar perfil pelo username
-    public function show(string $username)
-    {
-        // Busca todos os usuários e encontra pelo username gerado
-        $users = User::all();
-        $user = null;
-
-        foreach ($users as $u) {
-            if ($this->generateUsername($u->name) === $username) {
-                $user = $u;
-                break;
-            }
-        }
-
-        if (!$user) {
-            return response()->json(['message' => 'Perfil não encontrado'], 404);
-        }
-
-        // Busca os imóveis do usuário
-        $properties = Property::with('images')
-            ->where('user_id', $user->id)
-            ->where('status', 'available')
-            ->orderBy('created_at', 'desc')
+        $profiles = User::advertisers()
+            ->withCount(['properties' => fn ($query) => $query->public()])
+            ->orderBy('name')
             ->get();
 
-        return response()->json([
-            'id' => $user->id,
-            'name' => $user->name,
-            'username' => $this->generateUsername($user->name),
-            'bio' => $user->bio,
-            'avatar' => $user->avatar,
-            'phone' => $user->phone,
-            'creci' => $user->creci,
-            'created_at' => $user->created_at,
-            'properties_count' => $properties->count(),
-            'properties' => $properties,
-        ]);
+        return PublicProfileResource::collection($profiles);
     }
 
-    // Listar todos os corretores com imóveis
-    public function index()
+    /**
+     * Ver perfil
+     *
+     * Perfil com os imóveis públicos do anunciante. A equipe Dommus sem anúncios dá `404`.
+     *
+     * @unauthenticated
+     */
+    public function show(string $username): PublicProfileResource
     {
-        $usersWithProperties = User::whereHas('properties', function ($query) {
-            $query->where('status', 'available');
-        })->withCount(['properties' => function ($query) {
-            $query->where('status', 'available');
-        }])->get();
+        $profile = User::advertisers()
+            ->where('username', $username)
+            ->withCount(['properties' => fn ($query) => $query->public()])
+            ->with(['properties' => fn ($query) => $query->public()->with(['images', 'user'])->orderByDesc('created_at')->orderByDesc('id')])
+            ->first();
 
-        $profiles = $usersWithProperties->map(function ($user) {
-            return [
-                'id' => $user->id,
-                'name' => $user->name,
-                'username' => $this->generateUsername($user->name),
-                'bio' => $user->bio,
-                'avatar' => $user->avatar,
-                'creci' => $user->creci,
-                'properties_count' => $user->properties_count,
-            ];
-        });
+        if ($profile === null) {
+            throw new NotFoundHttpException('Perfil não encontrado.');
+        }
 
-        return response()->json($profiles);
+        return new PublicProfileResource($profile);
     }
 }

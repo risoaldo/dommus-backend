@@ -2,12 +2,14 @@
 
 namespace Database\Factories;
 
+use App\Models\StaffMember;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
@@ -17,28 +19,42 @@ class UserFactory extends Factory
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
     {
+        $name = fake()->name();
+
         return [
-            'name' => fake()->name(),
+            'name' => $name,
             'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            'password' => static::$password ??= Hash::make('123456'),
+            'phone' => '889'.fake()->numerify('########'),
+            'username' => Str::slug($name).'-'.fake()->unique()->numberBetween(1, 999999),
+            'account_type' => 'construtora',
+            'creci' => null,
+            'bio' => null,
+            'avatar' => null,
             'remember_token' => Str::random(10),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
+    public function corretor(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
+        return $this->state(fn () => ['account_type' => 'corretor', 'creci' => fake()->numerify('#####').'-F']);
+    }
+
+    public function particular(): static
+    {
+        return $this->state(fn () => ['account_type' => 'particular', 'creci' => null]);
+    }
+
+    /**
+     * Conta da equipe Dommus com papel admin ativo (seção 5.2).
+     */
+    public function admin(): static
+    {
+        return $this->state(fn () => ['account_type' => null, 'creci' => null])
+            ->afterCreating(fn (User $user) => StaffMember::factory()->for($user)->create());
     }
 }
