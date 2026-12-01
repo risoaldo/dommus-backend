@@ -25,6 +25,9 @@ class User extends Authenticatable
     /** Tipos que exigem CRECI (seção 4.1). */
     public const CRECI_ACCOUNT_TYPES = ['corretor', 'imobiliaria'];
 
+    /** Quem é do ramo: aparece em "Corretores e imobiliárias" (GET /profiles?professionals=1). */
+    public const PROFESSIONAL_ACCOUNT_TYPES = ['corretor', 'imobiliaria', 'construtora'];
+
     /** CRECI com o estado do conselho regional: "CE 12345-F" (seção 4.1). O front exibe "CRECI-CE: 12345-F". */
     public const CRECI_REGEX = '/^(AC|AL|AM|AP|BA|CE|DF|ES|GO|MA|MG|MS|MT|PA|PB|PE|PI|PR|RJ|RN|RO|RR|RS|SC|SE|SP|TO) \d{1,7}(-[FJ])?$/';
 

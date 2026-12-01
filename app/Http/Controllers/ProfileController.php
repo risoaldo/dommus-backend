@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Resources\PublicProfileResource;
 use App\Models\User;
 use Dedoc\Scramble\Attributes\Group;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Validation\Rule;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -17,15 +19,37 @@ class ProfileController extends Controller
     /**
      * Listar perfis
      *
-     * Todos os anunciantes. `properties_count` conta só os imóveis públicos.
+     * Sem filtro: todos os anunciantes, em ordem alfabética. `properties_count` conta só os imóveis públicos.
+     *
+     * - `professionals=1`: só corretores, imobiliárias e construtoras com pelo menos 1 imóvel público,
+     *   quem tem mais imóveis primeiro (fileira "Corretores e imobiliárias" da Home e página /corretores).
+     * - `account_type`: só aquele tipo de conta.
+     * - `limit`: no máximo N perfis (até 100).
      *
      * @unauthenticated
      */
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
-        $profiles = User::advertisers()
-            ->withCount(['properties' => fn ($query) => $query->public()])
+        $filters = $request->validate([
+            'professionals' => ['sometimes', 'boolean'],
+            'account_type' => ['sometimes', Rule::in(User::ACCOUNT_TYPES)],
+            'limit' => ['sometimes', 'integer', 'min:1', 'max:100'],
+        ]);
+
+        $query = User::advertisers()
+            ->withCount(['properties' => fn ($query) => $query->public()]);
+
+        if ($request->boolean('professionals')) {
+            $query->whereIn('account_type', User::PROFESSIONAL_ACCOUNT_TYPES)
+                ->whereHas('properties', fn ($query) => $query->public())
+                ->orderByDesc('properties_count');
+        }
+
+        $profiles = $query
+            ->when($filters['account_type'] ?? null, fn ($query, $type) => $query->where('account_type', $type))
             ->orderBy('name')
+            ->orderBy('id')
+            ->when($filters['limit'] ?? null, fn ($query, $limit) => $query->limit((int) $limit))
             ->get();
 
         return PublicProfileResource::collection($profiles);
