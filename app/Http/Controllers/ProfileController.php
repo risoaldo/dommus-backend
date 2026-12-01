@@ -21,8 +21,9 @@ class ProfileController extends Controller
      *
      * Sem filtro: todos os anunciantes, em ordem alfabética. `properties_count` conta só os imóveis públicos.
      *
-     * - `professionals=1`: só corretores, imobiliárias e construtoras com pelo menos 1 imóvel público,
-     *   quem tem mais imóveis primeiro (fileira "Corretores e imobiliárias" da Home e página /corretores).
+     * - `professionals=1`: só corretores, imobiliárias e construtoras, quem tem mais imóveis públicos primeiro
+     *   (página /corretores; quem não tem imóvel no ar fica no fim).
+     * - `with_properties=1`: só quem tem pelo menos 1 imóvel público (fileira "Corretores e imobiliárias" da Home).
      * - `account_type`: só aquele tipo de conta.
      * - `limit`: no máximo N perfis (até 100).
      *
@@ -32,6 +33,7 @@ class ProfileController extends Controller
     {
         $filters = $request->validate([
             'professionals' => ['sometimes', 'boolean'],
+            'with_properties' => ['sometimes', 'boolean'],
             'account_type' => ['sometimes', Rule::in(User::ACCOUNT_TYPES)],
             'limit' => ['sometimes', 'integer', 'min:1', 'max:100'],
         ]);
@@ -41,8 +43,11 @@ class ProfileController extends Controller
 
         if ($request->boolean('professionals')) {
             $query->whereIn('account_type', User::PROFESSIONAL_ACCOUNT_TYPES)
-                ->whereHas('properties', fn ($query) => $query->public())
                 ->orderByDesc('properties_count');
+        }
+
+        if ($request->boolean('with_properties')) {
+            $query->whereHas('properties', fn ($query) => $query->public());
         }
 
         $profiles = $query

@@ -49,17 +49,29 @@ class ProfileListTest extends TestCase
     }
 
     #[Test]
-    public function professionals_only_with_public_properties_most_listings_first(): void
+    public function professionals_include_those_without_listings_at_the_end(): void
     {
         $this->advertisers();
         User::factory()->admin()->create(['username' => 'equipe-dommus']);
 
         $response = $this->getJson('/api/profiles?professionals=1')->assertOk();
 
-        // 3 imóveis primeiro; empate em 2 vai por nome. Particular, sem imóvel no ar e equipe ficam de fora.
-        $this->assertSame(['centro', 'alfa', 'bruno'], $response->json('*.username'));
-        $this->assertSame([3, 2, 2], $response->json('*.properties_count'));
+        // Página /corretores: 3 imóveis primeiro; empate em 2 vai por nome; corretor sem imóvel no ar no fim.
+        // Particular e equipe ficam de fora.
+        $this->assertSame(['centro', 'alfa', 'bruno', 'carlos'], $response->json('*.username'));
+        $this->assertSame([3, 2, 2, 0], $response->json('*.properties_count'));
         $response->assertJsonMissingPath('0.phone')->assertJsonMissingPath('0.email');
+    }
+
+    #[Test]
+    public function home_row_only_with_public_properties(): void
+    {
+        $this->advertisers();
+
+        $this->assertSame(
+            ['centro', 'alfa', 'bruno'],
+            $this->getJson('/api/profiles?professionals=1&with_properties=1')->assertOk()->json('*.username'),
+        );
     }
 
     #[Test]
@@ -69,7 +81,7 @@ class ProfileListTest extends TestCase
 
         $this->assertSame(
             ['bruno'],
-            $this->getJson('/api/profiles?professionals=1&account_type=corretor')->assertOk()->json('*.username'),
+            $this->getJson('/api/profiles?professionals=1&with_properties=1&account_type=corretor')->assertOk()->json('*.username'),
         );
         $this->assertSame(
             ['centro'],
@@ -84,5 +96,6 @@ class ProfileListTest extends TestCase
         $this->getJson('/api/profiles?limit=0')->assertUnprocessable();
         $this->getJson('/api/profiles?limit=500')->assertUnprocessable();
         $this->getJson('/api/profiles?professionals=talvez')->assertUnprocessable();
+        $this->getJson('/api/profiles?with_properties=talvez')->assertUnprocessable();
     }
 }
