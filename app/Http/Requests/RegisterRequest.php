@@ -55,7 +55,7 @@ class RegisterRequest extends FormRequest
             'account_type.required' => 'Escolha o tipo de conta.',
             'account_type.in' => 'Escolha o tipo de conta.',
             'creci.required' => 'Informe o CRECI.',
-            'creci.regex' => 'Informe um CRECI válido (ex: 12345-F).',
+            'creci.regex' => 'Informe um CRECI válido (ex: CE 12345-F).',
         ];
     }
 }

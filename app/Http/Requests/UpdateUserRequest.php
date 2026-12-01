@@ -47,7 +47,7 @@ class UpdateUserRequest extends FormRequest
             'phone.required' => 'Informe o WhatsApp com DDD.',
             'bio.max' => 'A apresentação pode ter no máximo 300 caracteres.',
             'creci.required' => 'Informe o CRECI.',
-            'creci.regex' => 'Informe um CRECI válido (ex: 12345-F).',
+            'creci.regex' => 'Informe um CRECI válido (ex: CE 12345-F).',
         ];
     }
 }
