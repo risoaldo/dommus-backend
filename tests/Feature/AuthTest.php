@@ -25,7 +25,7 @@ class AuthTest extends TestCase
             'password_confirmation' => 'segredo123',
             'phone' => '(88) 99944-0055',
             'account_type' => 'corretor',
-            'creci' => '23456-F',
+            'creci' => 'CE 23456-F',
             ...$overrides,
         ];
     }
@@ -55,7 +55,7 @@ class AuthTest extends TestCase
         $this->postJson('/api/register', $this->registration([
             'name' => 'Imobiliária Lar Feliz',
             'account_type' => 'imobiliaria',
-            'creci' => '1234-J',
+            'creci' => 'CE 1234-J',
         ]))->assertCreated()->assertJsonPath('user.username', 'imobiliaria-lar-feliz-2');
     }
 
@@ -65,6 +65,13 @@ class AuthTest extends TestCase
         $this->postJson('/api/register', $this->registration(['creci' => null]))
             ->assertUnprocessable()
             ->assertJsonPath('message', 'Informe o CRECI.');
+
+        // O estado do conselho faz parte do CRECI
+        $this->postJson('/api/register', $this->registration(['creci' => '23456-F']))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'Informe um CRECI válido (ex: CE 12345-F).');
+        $this->postJson('/api/register', $this->registration(['creci' => 'XX 23456-F']))
+            ->assertUnprocessable();
 
         $this->postJson('/api/register', $this->registration(['account_type' => 'particular', 'creci' => '999']))
             ->assertCreated()
@@ -142,7 +149,7 @@ class AuthTest extends TestCase
                 'name' => 'Ana Nova',
                 'phone' => '(88) 98888-7777',
                 'bio' => '   ',
-                'creci' => '11111-f',
+                'creci' => 'pb 11111-f',
                 'email' => 'outro@dommus.com',
                 'username' => 'outro',
                 'account_type' => 'particular',
@@ -151,7 +158,7 @@ class AuthTest extends TestCase
             ->assertJsonPath('name', 'Ana Nova')
             ->assertJsonPath('phone', '88988887777')
             ->assertJsonPath('bio', null)
-            ->assertJsonPath('creci', '11111-F')
+            ->assertJsonPath('creci', 'PB 11111-F')
             ->assertJsonPath('email', 'ana@dommus.com')
             ->assertJsonPath('username', 'ana')
             ->assertJsonPath('account_type', 'corretor');

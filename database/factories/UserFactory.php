@@ -41,7 +41,7 @@ class UserFactory extends Factory
 
     public function corretor(): static
     {
-        return $this->state(fn () => ['account_type' => 'corretor', 'creci' => fake()->numerify('#####').'-F']);
+        return $this->state(fn () => ['account_type' => 'corretor', 'creci' => 'CE '.fake()->numerify('#####').'-F']);
     }
 
     public function particular(): static

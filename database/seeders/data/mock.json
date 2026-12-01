@@ -7,7 +7,7 @@
       "bio": "Corretor de imóveis há 10 anos em Icó e região. Especialista em financiamento pelo Minha Casa Minha Vida.",
       "phone": "88921465929",
       "email": "joao@dommus.com",
-      "creci": "12345-CE",
+      "creci": "CE 12345-F",
       "createdAt": "2020-01-01"
     },
     {
@@ -17,7 +17,7 @@
       "bio": "Imobiliária tradicional de Icó desde 1995. Oferecemos os melhores imóveis da região com atendimento personalizado.",
       "phone": "88912345678",
       "email": "contato@larfeliz.com",
-      "creci": "54321-CE",
+      "creci": "CE 54321-J",
       "createdAt": "2018-05-15"
     },
     {
@@ -81,7 +81,7 @@
       "bio": "Corretora em Icó, especialista em aluguel e primeiro imóvel. Atendo também pelo WhatsApp.",
       "phone": "88999440055",
       "email": "anapaula@dommus.com",
-      "creci": "23456-F",
+      "creci": "CE 23456-F",
       "createdAt": "2021-05-03"
     },
     {
@@ -91,7 +91,7 @@
       "bio": "Venda e administração de aluguéis no Centro e bairros próximos.",
       "phone": "88999550066",
       "email": "atendimento@centrosul.com",
-      "creci": "4321-J",
+      "creci": "CE 4321-J",
       "createdAt": "2017-09-30"
     },
     {
