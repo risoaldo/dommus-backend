@@ -62,6 +62,9 @@ class AuthTest extends TestCase
     #[Test]
     public function creci_is_required_for_brokers_and_dropped_for_other_types(): void
     {
+        // São 4 cadastros seguidos; o limite de 3 por minuto tem teste próprio
+        $this->withoutMiddleware(ThrottleRequests::class);
+
         $this->postJson('/api/register', $this->registration(['creci' => null]))
             ->assertUnprocessable()
             ->assertJsonPath('message', 'Informe o CRECI.');

@@ -142,6 +142,16 @@ class FrontendScenariosTest extends TestCase
     }
 
     #[Test]
+    public function text_filter_sent_as_list_returns_empty_list_instead_of_error(): void
+    {
+        foreach (['type', 'transaction_type', 'neighborhood', 'advertiser_type', 'q'] as $filter) {
+            $this->getJson("/api/properties?{$filter}[]=Centro")
+                ->assertOk()
+                ->assertJsonPath('total', 0);
+        }
+    }
+
+    #[Test]
     public function team_pick_comes_first_in_featured(): void
     {
         $this->getJson('/api/properties/featured?limit=6')->assertOk()->assertJsonPath('0.id', self::FEATURED);

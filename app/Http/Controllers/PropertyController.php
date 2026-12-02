@@ -54,11 +54,18 @@ class PropertyController extends Controller
 
         $query = Property::public()->with(['images', 'user']);
 
-        if ($type = $request->query('type')) {
+        // Filtro de texto mandado como lista (?type[]=...) é valor desconhecido: lista vazia, nunca 500
+        $textFilters = ['type', 'transaction_type', 'neighborhood', 'advertiser_type', 'q'];
+
+        if (collect($textFilters)->contains(fn (string $filter) => $request->query->has($filter) && ! is_string($request->query($filter)))) {
+            $query->whereIn('id', []);
+        }
+
+        if (is_string($type = $request->query('type')) && $type !== '') {
             $query->where('type', $type);
         }
 
-        if ($transactionType = $request->query('transaction_type')) {
+        if (is_string($transactionType = $request->query('transaction_type')) && $transactionType !== '') {
             $query->where(function (Builder $query) use ($transactionType) {
                 $query->where('transaction_type', $transactionType);
 
@@ -68,15 +75,15 @@ class PropertyController extends Controller
             });
         }
 
-        if ($neighborhood = $request->query('neighborhood')) {
-            $query->where('neighborhood', Property::normalizeNeighborhood((string) $neighborhood));
+        if (is_string($neighborhood = $request->query('neighborhood')) && $neighborhood !== '') {
+            $query->where('neighborhood', Property::normalizeNeighborhood($neighborhood));
         }
 
         if ($request->boolean('accepts_financing')) {
             $query->where('accepts_financing', true);
         }
 
-        if ($advertiserType = $request->query('advertiser_type')) {
+        if (is_string($advertiserType = $request->query('advertiser_type')) && $advertiserType !== '') {
             $query->whereHas('user', fn (Builder $user) => $user->where('account_type', $advertiserType));
         }
 
