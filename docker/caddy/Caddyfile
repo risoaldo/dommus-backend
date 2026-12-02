@@ -4,6 +4,16 @@
 	root * /var/www/html/public
 	encode gzip
 
+	# Cabeçalhos de segurança: só HTTPS (1 ano), sem adivinhar tipo de arquivo, sem abrir em iframe
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+		-X-Powered-By
+	}
+
 	# Fotos (2 MB cada, até 10 por envio) cabem com folga
 	request_body {
 		max_size 25MB
