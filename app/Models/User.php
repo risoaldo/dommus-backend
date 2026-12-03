@@ -22,6 +22,9 @@ class User extends Authenticatable
 
     public const ACCOUNT_TYPES = ['corretor', 'imobiliaria', 'construtora', 'particular'];
 
+    /** Aviso do login para conta suspensa (seção 6.13). */
+    public const SUSPENDED_MESSAGE = 'Sua conta está suspensa. Fale com a equipe Dommus para saber mais.';
+
     /** Tipos que exigem CRECI (seção 4.1). */
     public const CRECI_ACCOUNT_TYPES = ['corretor', 'imobiliaria'];
 
@@ -38,6 +41,7 @@ class User extends Authenticatable
     {
         return [
             'password' => 'hashed',
+            'suspended_at' => 'datetime',
         ];
     }
 
@@ -89,6 +93,23 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->isStaff() && $this->staffMember->role === 'admin';
+    }
+
+    /**
+     * Suspensa pela equipe: não entra, e os anúncios saem do site (seção 6.13).
+     */
+    public function isSuspended(): bool
+    {
+        return $this->suspended_at !== null;
+    }
+
+    /**
+     * Contas que não estão suspensas (perfis públicos).
+     */
+    #[Scope]
+    protected function notSuspended(Builder $query): void
+    {
+        $query->whereNull('suspended_at');
     }
 
     public function isParticular(): bool

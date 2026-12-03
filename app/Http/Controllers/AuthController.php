@@ -70,6 +70,7 @@ class AuthController extends Controller
      *
      * Devolve o token de acesso (JWT, `expires_in` segundos) e o refresh token (`refresh_expires_in` segundos desde o último uso).
      * Senha errada ou e-mail inexistente devolvem `422` com "E-mail ou senha incorretos." (nunca `401`).
+     * Conta suspensa pela equipe recebe `422` com o aviso de suspensão (só com a senha certa).
      * O `user.is_admin` indica a equipe Dommus. Limite: 5 tentativas por minuto por e-mail e IP.
      *
      * @unauthenticated
@@ -83,6 +84,11 @@ class AuthController extends Controller
         // 422, nunca 401: o front trata 401 como sessão expirada (seção 8.2)
         if ($user === null || ! Hash::check($request->string('password'), $user->password)) {
             throw ValidationException::withMessages(['email' => ['E-mail ou senha incorretos.']]);
+        }
+
+        // Só depois da senha certa, para não revelar que o e-mail existe
+        if ($user->isSuspended()) {
+            throw ValidationException::withMessages(['email' => [User::SUSPENDED_MESSAGE]]);
         }
 
         return $this->tokenResponse($user, $this->sessions->start($user, $request));
@@ -105,7 +111,7 @@ class AuthController extends Controller
         $tokens = $this->sessions->refresh($request->validated('refresh_token'));
         $user = $tokens->session->user;
 
-        if ($user === null) {
+        if ($user === null || $user->isSuspended()) {
             throw new AuthenticationException;
         }
 

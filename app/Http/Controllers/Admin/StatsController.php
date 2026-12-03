@@ -19,7 +19,7 @@ class StatsController extends Controller
      * Números da plataforma
      *
      * Sem a equipe nas contagens de usuários. `by_type` traz sempre todas as chaves; `none` = conta sem tipo.
-     * `properties.published` = aprovado, visível e disponível.
+     * `properties.published` = aprovado, visível e disponível, de conta não suspensa.
      *
      * @response array{users: array{total: int, by_type: array{corretor: int, imobiliaria: int, construtora: int, particular: int, none: int}, last_7_days: int}, properties: array{total: int, pending: int, approved: int, rejected: int, published: int, mcmv: int}, leads: array{total: int, mcmv: int, last_30_days: int, new: int}}
      */
@@ -40,7 +40,7 @@ class StatsController extends Controller
                 sum(case when moderation_status = 'pending' then 1 else 0 end) as pending,
                 sum(case when moderation_status = 'approved' then 1 else 0 end) as approved,
                 sum(case when moderation_status = 'rejected' then 1 else 0 end) as rejected,
-                sum(case when moderation_status = 'approved' and is_active = 1 and status = 'available' then 1 else 0 end) as published,
+                sum(case when moderation_status = 'approved' and is_active = 1 and status = 'available' and user_id not in (select id from users where suspended_at is not null) then 1 else 0 end) as published,
                 sum(case when accepts_financing = 1 then 1 else 0 end) as mcmv")
             ->toBase()
             ->first();

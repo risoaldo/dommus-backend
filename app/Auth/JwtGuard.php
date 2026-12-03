@@ -3,6 +3,7 @@
 namespace App\Auth;
 
 use App\Models\AuthSession;
+use App\Models\User;
 use App\Services\Jwt\AuthSessionService;
 use App\Services\Jwt\InvalidTokenException;
 use App\Services\Jwt\JwtDecoder;
@@ -58,6 +59,11 @@ class JwtGuard implements Guard
 
         $session = $this->sessions->findActive($claims['sid'], $claims['sub']);
         $user = $session === null ? null : $this->provider->retrieveById($claims['sub']);
+
+        // Conta suspensa perde o acesso na hora, mesmo com JWT ainda válido (seção 6.13)
+        if ($user instanceof User && $user->isSuspended()) {
+            $user = null;
+        }
 
         if ($user === null) {
             $this->request->attributes->set(self::ERROR_ATTRIBUTE, 'revoked');
