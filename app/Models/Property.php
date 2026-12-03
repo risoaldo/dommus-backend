@@ -134,14 +134,15 @@ class Property extends Model
     }
 
     /**
-     * Público = aprovado, visível e disponível ou reservado (seção 6.1).
+     * Público = aprovado, visível e disponível ou reservado, de conta não suspensa (seções 6.1 e 6.13).
      */
     #[Scope]
     protected function public(Builder $query): void
     {
         $query->where('moderation_status', 'approved')
             ->where('is_active', true)
-            ->whereIn('status', self::LISTED_STATUSES);
+            ->whereIn('status', self::LISTED_STATUSES)
+            ->whereHas('user', fn (Builder $user) => $user->whereNull('suspended_at'));
     }
 
     /**
@@ -155,14 +156,18 @@ class Property extends Model
 
     public function isPublic(): bool
     {
-        return $this->moderation_status === 'approved'
-            && $this->is_active
+        return $this->isApprovedAndVisible()
             && in_array($this->status, self::LISTED_STATUSES, true);
     }
 
+    /**
+     * Aprovado, visível e de conta não suspensa: abre pelo link para todos (seções 6.4 e 6.13).
+     */
     public function isApprovedAndVisible(): bool
     {
-        return $this->moderation_status === 'approved' && $this->is_active;
+        return $this->moderation_status === 'approved'
+            && $this->is_active
+            && ! $this->user?->isSuspended();
     }
 
     public function hasLocation(): bool

@@ -39,6 +39,7 @@ class ProfileController extends Controller
         ]);
 
         $query = User::advertisers()
+            ->notSuspended()
             ->withCount(['properties' => fn ($query) => $query->public()]);
 
         if ($request->boolean('professionals')) {
@@ -63,13 +64,14 @@ class ProfileController extends Controller
     /**
      * Ver perfil
      *
-     * Perfil com os imóveis públicos do anunciante. A equipe Dommus sem anúncios dá `404`.
+     * Perfil com os imóveis públicos do anunciante. A equipe Dommus sem anúncios e a conta suspensa dão `404`.
      *
      * @unauthenticated
      */
     public function show(string $username): PublicProfileResource
     {
         $profile = User::advertisers()
+            ->notSuspended()
             ->where('username', $username)
             ->withCount(['properties' => fn ($query) => $query->public()])
             ->with(['properties' => fn ($query) => $query->public()->with(['images', 'user'])->orderByDesc('created_at')->orderByDesc('id')])

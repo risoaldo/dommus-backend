@@ -49,6 +49,11 @@ class UserFactory extends Factory
         return $this->state(fn () => ['account_type' => 'particular', 'creci' => null]);
     }
 
+    public function suspended(string $reason = 'Golpe ou fraude'): static
+    {
+        return $this->state(fn () => ['suspended_at' => now(), 'suspended_reason' => $reason]);
+    }
+
     /**
      * Conta da equipe Dommus com papel admin ativo (seção 5.2).
      */

@@ -69,7 +69,10 @@ Route::middleware('auth:jwt')->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('can:admin')->group(function () {
         Route::get('/stats', Admin\StatsController::class)->name('stats');
         Route::get('/presence', Admin\PresenceController::class)->name('presence');
-        Route::get('/users', Admin\UserController::class)->name('users');
+        Route::get('/users', [Admin\UserController::class, 'index'])->name('users');
+        Route::post('/users/{user}/suspend', [Admin\UserController::class, 'suspend'])->whereNumber('user')->name('users.suspend');
+        Route::post('/users/{user}/unsuspend', [Admin\UserController::class, 'unsuspend'])->whereNumber('user')->name('users.unsuspend');
+        Route::delete('/users/{user}', [Admin\UserController::class, 'destroy'])->whereNumber('user')->name('users.destroy');
         Route::get('/properties', [Admin\PropertyController::class, 'index'])->name('properties.index');
         Route::get('/properties/{property}', [Admin\PropertyController::class, 'show'])->whereNumber('property')->name('properties.show');
         Route::post('/properties/{property}/approve', [Admin\PropertyController::class, 'approve'])->whereNumber('property')->name('properties.approve');
